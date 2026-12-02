@@ -1,3 +1,4 @@
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit, inject } from '@angular/core';
 import { Product } from './product.model';
 import { ProductService } from './product.service';
@@ -16,14 +17,22 @@ export class ProductListComponent implements OnInit {
   errorMessage = '';
 
   ngOnInit(): void {
+    this.loadProducts();
+  }
+
+  loadProducts(): void {
+    this.loading = true;
+    this.errorMessage = '';
+
     this.productService.getProducts().subscribe({
       next: (products) => {
         this.products = products;
         this.loading = false;
       },
-      error: () => {
-        this.errorMessage =
-          'Impossible de charger les produits. Vérifiez que le service inventory-service est démarré.';
+      error: (error: HttpErrorResponse) => {
+        this.errorMessage = error.status === 0
+          ? 'Le service inventory-service ne répond pas. Vérifiez qu’il est démarré sur le port 8081, puis réessayez.'
+          : `Impossible de charger les produits (erreur HTTP ${error.status}).`;
         this.loading = false;
       },
     });

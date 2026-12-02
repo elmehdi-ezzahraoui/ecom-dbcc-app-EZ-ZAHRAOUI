@@ -15,7 +15,12 @@
   </div>
 } @else if (errorMessage) {
   <div class="alert alert-warning" role="alert">
-    <i class="bi bi-exclamation-circle me-2" aria-hidden="true"></i>{{ errorMessage }}
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <span><i class="bi bi-exclamation-circle me-2" aria-hidden="true"></i>{{ errorMessage }}</span>
+      <button class="btn btn-sm btn-outline-warning" type="button" (click)="loadProducts()">
+        <i class="bi bi-arrow-clockwise me-1" aria-hidden="true"></i>Réessayer
+      </button>
+    </div>
   </div>
 } @else if (products.length === 0) {
   <div class="alert alert-info" role="status">Aucun produit à afficher.</div>

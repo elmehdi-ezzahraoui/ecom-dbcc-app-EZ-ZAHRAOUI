@@ -6,30 +6,34 @@
   <span class="badge rounded-pill text-bg-primary">{{ customers.length }} customer(s)</span>
 </div>
 
-<div class="card content-card">
-  <div class="table-responsive">
-    <table class="table table-hover align-middle mb-0">
-      <thead class="table-light">
-        <tr>
-          <th scope="col">Nom</th>
-          <th scope="col">E-mail</th>
-          <th scope="col">Téléphone</th>
-          <th scope="col">Ville</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (customer of customers; track customer.id) {
+@if (customers.length === 0) {
+  <div class="alert alert-info" role="status">Aucun customer à afficher pour le moment.</div>
+} @else {
+  <div class="card content-card">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
           <tr>
-            <td>
-              <span class="customer-avatar me-2" aria-hidden="true">{{ customer.name.charAt(0) }}</span>
-              <span class="fw-semibold">{{ customer.name }}</span>
-            </td>
-            <td><a class="link-secondary" [href]="'mailto:' + customer.email">{{ customer.email }}</a></td>
-            <td class="text-nowrap">{{ customer.phone }}</td>
-            <td>{{ customer.city }}</td>
+            <th scope="col">Nom</th>
+            <th scope="col">E-mail</th>
+            <th scope="col">Téléphone</th>
+            <th scope="col">Ville</th>
           </tr>
-        }
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          @for (customer of customers; track customer.id) {
+            <tr>
+              <td>
+                <span class="customer-avatar me-2" aria-hidden="true">{{ customer.name.charAt(0) }}</span>
+                <span class="fw-semibold">{{ customer.name }}</span>
+              </td>
+              <td><a class="link-secondary" [href]="'mailto:' + customer.email">{{ customer.email }}</a></td>
+              <td class="text-nowrap">{{ customer.phone }}</td>
+              <td>{{ customer.city }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
   </div>
-</div>
+}

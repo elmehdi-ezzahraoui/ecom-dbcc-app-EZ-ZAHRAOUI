@@ -17,7 +17,7 @@ Ouvrir http://localhost:4200. Le proxy de développement redirige `/api` vers
 ## Pages
 
 - `/products` : produits chargés depuis l'API `GET /api/products`.
-- `/customers` : liste de démonstration fournie par `CustomerService`.
+- `/customers` : page prête, sans données customer pour le moment.
 
 ## Vérification
 
