@@ -94,3 +94,33 @@ Test de renouvellement de session sur l'endpoint token avec `grant_type=refresh_
 Test de la requête vers l'endpoint token avec `client_id=app-bdcc` et `client_secret` activé dans le corps de la requête, confirmant l'obtention d'un `access_token` et d'un `refresh_token` (`200 OK`).
 
 <img src="screans/Capture d'écran 2026-12-02 172044.png" alt="Authentification Postman avec client_secret" />
+
+---
+
+### 7. Démarrage et consultation du service d'inventaire
+
+L'accès à l'interface du service Spring Boot affiche le formulaire de connexion.
+
+![Formulaire de connexion du service inventory-service](screans/Capture%20d%27%C3%A9cran%202026-12-02%20182717.png)
+
+La requête `GET /api/products` renvoie les produits enregistrés au format JSON, avec leur référence, leur prix et leur quantité en stock.
+
+![Réponse JSON de l'API des produits](screans/Capture%20d%27%C3%A9cran%202026-12-02%20184715.png)
+
+La console H2 demande les paramètres de connexion à la base embarquée `inventorydb`.
+
+![Formulaire de connexion à la console H2](screans/Capture%20d%27%C3%A9cran%202026-12-02%20185122.png)
+
+Tentative d'accès à la console H2 depuis le navigateur, qui affiche un refus de connexion.
+
+![Refus de connexion à la console H2](screans/Capture%20d%27%C3%A9cran%202026-12-02%20185143.png)
+
+Après connexion, la console H2 affiche la base `inventorydb` et la table `PRODUCTS`.
+
+![Console H2 connectée et table PRODUCTS](screans/Capture%20d%27%C3%A9cran%202026-12-02%20185351.png)
+
+L'interface Angular affiche les trois produits de démonstration, leurs références, leurs prix et les quantités disponibles.
+
+![Page Angular de consultation des produits](screans/Capture%20d%27%C3%A9cran%202026-12-02%20194033.png)
+
+La capture IntelliJ `Capture d'écran 2026-12-02 201355.png` montre une requête contenant un mot de passe en clair ; elle n'est pas intégrée ici. Remplace-la par une capture où les identifiants sont masqués avant de la publier. Le fichier `Capture d'écran 2026-12-02 194628.png` est une image invalide de 3 × 1 pixel.
