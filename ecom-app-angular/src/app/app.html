@@ -1,0 +1,30 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" routerLink="/products">
+      <i class="bi bi-shop me-2" aria-hidden="true"></i>Ecom
+    </a>
+
+    <div class="navbar-nav ms-auto flex-row gap-2">
+      <a
+        class="nav-link px-3"
+        routerLink="/products"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+      >
+        <i class="bi bi-box-seam me-1" aria-hidden="true"></i>Produits
+      </a>
+      <a
+        class="nav-link px-3"
+        routerLink="/customers"
+        routerLinkActive="active"
+        ariaCurrentWhenActive="page"
+      >
+        <i class="bi bi-people me-1" aria-hidden="true"></i>Customers
+      </a>
+    </div>
+  </div>
+</nav>
+
+<main class="container py-4 py-md-5">
+  <router-outlet />
+</main>

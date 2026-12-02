@@ -1,0 +1,60 @@
+<div class="page-heading d-flex flex-wrap align-items-end justify-content-between gap-2">
+  <div>
+    <h1 class="h2 fw-bold">Produits</h1>
+    <p>Consultez les produits disponibles dans le stock.</p>
+  </div>
+  @if (!loading && !errorMessage) {
+    <span class="badge rounded-pill text-bg-primary">{{ products.length }} produit(s)</span>
+  }
+</div>
+
+@if (loading) {
+  <div class="text-center py-5" role="status">
+    <div class="spinner-border text-primary" aria-hidden="true"></div>
+    <p class="mt-3 text-secondary">Chargement des produits…</p>
+  </div>
+} @else if (errorMessage) {
+  <div class="alert alert-warning" role="alert">
+    <i class="bi bi-exclamation-circle me-2" aria-hidden="true"></i>{{ errorMessage }}
+  </div>
+} @else if (products.length === 0) {
+  <div class="alert alert-info" role="status">Aucun produit à afficher.</div>
+} @else {
+  <div class="card content-card">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th scope="col">Produit</th>
+            <th scope="col">Référence</th>
+            <th scope="col">Prix</th>
+            <th scope="col" class="text-end">Stock</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (product of products; track product.id) {
+            <tr>
+              <td>
+                <div class="fw-semibold">{{ product.name }}</div>
+                @if (product.description) {
+                  <small class="text-secondary">{{ product.description }}</small>
+                }
+              </td>
+              <td><span class="badge text-bg-light border">{{ product.sku }}</span></td>
+              <td class="text-nowrap">{{ product.price | currency: 'MAD' : 'symbol' : '1.2-2' }}</td>
+              <td class="text-end">
+                <span
+                  class="badge"
+                  [class.text-bg-success]="product.stockQuantity > 0"
+                  [class.text-bg-danger]="product.stockQuantity === 0"
+                >
+                  {{ product.stockQuantity }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}

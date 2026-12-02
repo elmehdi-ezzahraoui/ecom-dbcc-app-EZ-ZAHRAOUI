@@ -17,9 +17,12 @@ public class SecurityConfig {
                 .sessionManagement(session ->
                         session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .csrf(csrf -> csrf.disable())
+                .headers(headers -> headers.frameOptions(fo->fo.disable()))
                 .authorizeHttpRequests(authorize -> authorize
-                        .requestMatchers("/api/**").permitAll()
+                        .requestMatchers("/api/**","/h2-console/**").permitAll()
                         .anyRequest().authenticated())
                 .build();
     }
+
+
 }
